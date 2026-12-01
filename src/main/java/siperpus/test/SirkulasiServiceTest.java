@@ -4,10 +4,6 @@
  */
 package siperpus.test;
 
-/**
- *
- * @author Dany
- */
 import siperpus.model.Anggota;
 import siperpus.model.Buku;
 import siperpus.model.Petugas;
