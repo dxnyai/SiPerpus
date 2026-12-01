@@ -4,10 +4,6 @@
  */
 package siperpus.service;
 
-/**
- *
- * @author Dany
- */
 import siperpus.barcode.PembacaBarcode;
 import siperpus.model.Anggota;
 import siperpus.model.Buku;
