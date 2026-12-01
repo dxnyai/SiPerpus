@@ -4,10 +4,6 @@
  */
 package siperpus.model;
 
-/**
- *
- * @author Dany
- */
 public abstract class Pengguna {
     private final String idPengguna;
     private final String nama;
