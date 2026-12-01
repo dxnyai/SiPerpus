@@ -4,10 +4,6 @@
  */
 package siperpus.repository;
 
-/**
- *
- * @author Dany
- */
 import siperpus.model.TransaksiSirkulasi;
 import java.util.List;
 
