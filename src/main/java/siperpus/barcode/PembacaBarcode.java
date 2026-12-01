@@ -4,10 +4,6 @@
  */
 package siperpus.barcode;
 
-/**
- *
- * @author Dany
- */
 public interface PembacaBarcode {
     String pindaiKode();
 }
