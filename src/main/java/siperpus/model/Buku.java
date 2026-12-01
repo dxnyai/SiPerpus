@@ -4,10 +4,6 @@
  */
 package siperpus.model;
 
-/**
- *
- * @author Dany
- */
 public class Buku {
     private final String isbn;
     private final String barcodeBuku;
