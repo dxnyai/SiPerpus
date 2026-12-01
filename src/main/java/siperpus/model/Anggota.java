@@ -4,10 +4,6 @@
  */
 package siperpus.model;
 
-/**
- *
- * @author Dany
- */
 public class Anggota extends Pengguna {
     private final String nim;
     private final String barcodeKtm;
