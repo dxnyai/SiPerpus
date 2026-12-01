@@ -4,10 +4,6 @@
  */
 package siperpus.model;
 
-/**
- *
- * @author Dany
- */
 public class Petugas extends Pengguna {
     private final String username;
     private final String passwordHash;
