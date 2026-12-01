@@ -4,10 +4,6 @@
  */
 package siperpus.model;
 
-/**
- *
- * @author Dany
- */
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
