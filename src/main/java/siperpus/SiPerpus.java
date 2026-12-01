@@ -4,10 +4,6 @@
 
 package siperpus;
 
-/**
- *
- * @author Dany
- */
 import siperpus.barcode.PembacaBarcode;
 import siperpus.barcode.ScannerFisikBarcode;
 import siperpus.model.Anggota;
