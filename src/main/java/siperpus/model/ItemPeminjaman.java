@@ -4,10 +4,6 @@
  */
 package siperpus.model;
 
-/**
- *
- * @author Dany
- */
 public class ItemPeminjaman {
     private final Buku buku;
     private final int jumlah;
