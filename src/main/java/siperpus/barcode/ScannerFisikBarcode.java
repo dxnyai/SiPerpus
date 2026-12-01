@@ -4,10 +4,6 @@
  */
 package siperpus.barcode;
 
-/**
- *
- * @author Dany
- */
 import java.util.Scanner;
 
 public class ScannerFisikBarcode implements PembacaBarcode {
