@@ -1,4 +1,4 @@
-# SiPerpus v4 — Sistem Manajemen Perpustakaan Kampus Terintegrasi Barcode
+# SiPerpus — Sistem Manajemen Perpustakaan Kampus Terintegrasi Barcode
 
 Aplikasi konsol Java berbasis Pemrograman Berorientasi Objek (PBO) untuk mengelola pendaftaran anggota, koleksi buku pada rak, transaksi peminjaman/pengembalian buku melalui barcode KTM & buku, serta perhitungan denda otomatis.
 
@@ -33,6 +33,6 @@ mvn test
 ```bash
 mvn compile exec:java
 ```
-Atau langsung jalankan file `siperpus.SiPerpus` di **Apache NetBeans** (`Shift+F6`).
+Atau langsung jalankan file `siperpus.SiPerpus.java` di **Apache NetBeans** (`Shift+F6`).
 - **Username Petugas**: `dany_admin`
 - **Password Petugas**: `untidar2026`
