@@ -1,12 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package siperpus.model;
 
 /**
- *
- * @author Dany
+ * Kelas induk abstrak untuk identitas pengguna perpustakaan.
  */
 public abstract class Pengguna {
     private final String idPengguna;
@@ -19,8 +14,8 @@ public abstract class Pengguna {
         if (nama == null || nama.isBlank()) {
             throw new IllegalArgumentException("Nama pengguna tidak boleh kosong.");
         }
-        this.idPengguna = idPengguna;
-        this.nama = nama;
+        this.idPengguna = idPengguna.trim();
+        this.nama = nama.trim();
     }
 
     public String getIdPengguna() {

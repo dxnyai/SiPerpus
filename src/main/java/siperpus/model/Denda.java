@@ -1,28 +1,29 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package siperpus.model;
 
-/**
- *
- * @author Dany
- */
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
+/**
+ * Perhitungan denda keterlambatan pengembalian buku (relasi Komposisi).
+ */
 public class Denda {
-    private int hariTerlambat;
     private final int tarifPerHari;
+    private int hariTerlambat;
     private int totalDenda;
     private boolean lunas;
 
     Denda(int tarifPerHari) {
+        if (tarifPerHari <= 0) {
+            throw new IllegalArgumentException("Tarif denda harian harus > 0.");
+        }
         this.tarifPerHari = tarifPerHari;
         this.lunas = false;
     }
 
     public int hitungDenda(LocalDate jatuhTempo, LocalDate tglKembali) {
+        if (jatuhTempo == null || tglKembali == null) {
+            throw new IllegalArgumentException("Tanggal jatuh tempo dan tanggal kembali wajib diisi.");
+        }
         if (tglKembali.isAfter(jatuhTempo)) {
             this.hariTerlambat = (int) ChronoUnit.DAYS.between(jatuhTempo, tglKembali);
             this.totalDenda = this.hariTerlambat * this.tarifPerHari;

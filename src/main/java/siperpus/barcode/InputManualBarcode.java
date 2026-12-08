@@ -1,15 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package siperpus.barcode;
 
-/**
- *
- * @author Dany
- */
 import java.util.Scanner;
 
+/**
+ * Implementasi pembaca barcode melalui input manual keyboard.
+ */
 public class InputManualBarcode implements PembacaBarcode {
     private final Scanner inputStream;
 
@@ -19,7 +14,12 @@ public class InputManualBarcode implements PembacaBarcode {
 
     @Override
     public String pindaiKode() {
-        System.out.print("[Input Manual - Ketik kode barcode KTM/Buku]: ");
+        System.out.print("[Input Manual - Ketik kode barcode]: ");
         return inputStream.nextLine().trim();
+    }
+
+    @Override
+    public String getNamaMode() {
+        return "Input Manual Keyboard";
     }
 }

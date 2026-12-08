@@ -1,12 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package siperpus.model;
 
+import java.util.Objects;
+import siperpus.exception.StokTidakCukupException;
+
 /**
- *
- * @author Dany
+ * Entitas koleksi buku perpustakaan beserta validasi stok.
  */
 public class Buku {
     private final String isbn;
@@ -18,12 +16,15 @@ public class Buku {
         if (isbn == null || isbn.isBlank() || barcodeBuku == null || barcodeBuku.isBlank()) {
             throw new IllegalArgumentException("ISBN dan Barcode Buku wajib diisi.");
         }
+        if (judul == null || judul.isBlank()) {
+            throw new IllegalArgumentException("Judul buku wajib diisi.");
+        }
         if (stok < 0) {
             throw new IllegalArgumentException("Stok awal buku tidak boleh negatif.");
         }
-        this.isbn = isbn;
-        this.barcodeBuku = barcodeBuku;
-        this.judul = judul;
+        this.isbn = isbn.trim();
+        this.barcodeBuku = barcodeBuku.trim();
+        this.judul = judul.trim();
         this.stok = stok;
     }
 
@@ -31,12 +32,12 @@ public class Buku {
         return stok > 0;
     }
 
-    public void kurangiStok(int jumlah) {
+    public void kurangiStok(int jumlah) throws StokTidakCukupException {
         if (jumlah <= 0) {
             throw new IllegalArgumentException("Jumlah peminjaman harus lebih dari 0.");
         }
         if (this.stok < jumlah) {
-            throw new IllegalStateException("Stok buku '" + judul + "' tidak mencukupi (Sisa: " + stok + ").");
+            throw new StokTidakCukupException(barcodeBuku, jumlah, stok);
         }
         this.stok -= jumlah;
     }
@@ -62,5 +63,21 @@ public class Buku {
 
     public int getStok() {
         return stok;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Buku other)) {
+            return false;
+        }
+        return barcodeBuku.equalsIgnoreCase(other.barcodeBuku);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(barcodeBuku.toUpperCase());
     }
 }

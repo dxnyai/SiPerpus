@@ -1,28 +1,26 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package siperpus.model;
 
 /**
- *
- * @author Dany
+ * Entitas petugas perpustakaan dengan hak akses autentikasi layanan.
  */
 public class Petugas extends Pengguna {
     private final String username;
-    private final String passwordHash;
+    private final String password;
 
-    public Petugas(String idPengguna, String nama, String username, String passwordHash) {
+    public Petugas(String idPengguna, String nama, String username, String password) {
         super(idPengguna, nama);
         if (username == null || username.isBlank()) {
             throw new IllegalArgumentException("Username petugas wajib diisi.");
         }
-        this.username = username;
-        this.passwordHash = passwordHash;
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Password petugas wajib diisi.");
+        }
+        this.username = username.trim();
+        this.password = password;
     }
 
-    public boolean autentikasi(String password) {
-        return password != null && password.equals(this.passwordHash);
+    public boolean autentikasi(String passwordInput) {
+        return passwordInput != null && passwordInput.equals(this.password);
     }
 
     public String getUsername() {

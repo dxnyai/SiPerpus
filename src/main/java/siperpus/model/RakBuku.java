@@ -1,39 +1,44 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package siperpus.model;
 
-/**
- *
- * @author Dany
- */
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
+/**
+ * Entitas rak fisik perpustakaan yang menampung koleksi buku (relasi Agregasi).
+ */
 public class RakBuku {
     private final String kodeRak;
     private final String lokasi;
-    private final List<Buku> daftarBuku = new ArrayList<>();
+    private final Set<Buku> daftarBuku = new LinkedHashSet<>();
 
     public RakBuku(String kodeRak, String lokasi) {
-        this.kodeRak = kodeRak;
-        this.lokasi = lokasi;
-    }
-
-    public void tambahBuku(Buku b) {
-        if (b != null && !daftarBuku.contains(b)) {
-            daftarBuku.add(b);
+        if (kodeRak == null || kodeRak.isBlank()) {
+            throw new IllegalArgumentException("Kode rak wajib diisi.");
         }
+        if (lokasi == null || lokasi.isBlank()) {
+            throw new IllegalArgumentException("Lokasi rak wajib diisi.");
+        }
+        this.kodeRak = kodeRak.trim().toUpperCase();
+        this.lokasi = lokasi.trim();
     }
 
-    public void hapusBuku(String isbn) {
-        daftarBuku.removeIf(b -> b.getIsbn().equalsIgnoreCase(isbn));
+    public void tambahBuku(Buku buku) {
+        if (buku == null) {
+            throw new IllegalArgumentException("Buku tidak boleh null.");
+        }
+        daftarBuku.add(buku);
+    }
+
+    public boolean hapusBuku(String barcodeBuku) {
+        if (barcodeBuku == null) {
+            return false;
+        }
+        return daftarBuku.removeIf(b -> b.getBarcodeBuku().equalsIgnoreCase(barcodeBuku.trim()));
     }
 
     public List<Buku> getDaftarBuku() {
-        return Collections.unmodifiableList(daftarBuku);
+        return List.copyOf(daftarBuku);
     }
 
     public String getKodeRak() {

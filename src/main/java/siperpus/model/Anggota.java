@@ -1,12 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package siperpus.model;
 
+import java.util.Objects;
+
 /**
- *
- * @author Dany
+ * Entitas anggota perpustakaan (pemustaka) pemilik barcode KTM.
  */
 public class Anggota extends Pengguna {
     private final String nim;
@@ -21,8 +18,8 @@ public class Anggota extends Pengguna {
         if (barcodeKtm == null || barcodeKtm.isBlank()) {
             throw new IllegalArgumentException("Barcode KTM wajib diisi.");
         }
-        this.nim = nim;
-        this.barcodeKtm = barcodeKtm;
+        this.nim = nim.trim();
+        this.barcodeKtm = barcodeKtm.trim();
         this.aktif = aktif;
     }
 
@@ -45,5 +42,21 @@ public class Anggota extends Pengguna {
     @Override
     public String getPeran() {
         return "Anggota Pemustaka";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof Anggota other)) {
+            return false;
+        }
+        return barcodeKtm.equalsIgnoreCase(other.barcodeKtm);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(barcodeKtm.toUpperCase());
     }
 }

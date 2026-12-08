@@ -1,18 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package siperpus.model;
 
-/**
- *
- * @author Dany
- */
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import siperpus.exception.AturanSirkulasiException;
+import siperpus.exception.StokTidakCukupException;
 
+/**
+ * Entitas transaksi sirkulasi peminjaman dan pengembalian buku.
+ */
 public class TransaksiSirkulasi {
     private static final int TARIF_DENDA_HARIAN = 2000;
 
@@ -20,45 +17,75 @@ public class TransaksiSirkulasi {
     private final LocalDate tanggalPinjam;
     private final LocalDate jatuhTempo;
     private LocalDate tanggalKembali;
-    private String status;
+    private StatusTransaksi status;
     private final Anggota anggota;
     private final Petugas petugas;
-    private final List<ItemPeminjaman> daftarItem = new ArrayList<>();
+    private final Map<Buku, ItemPeminjaman> daftarItem = new LinkedHashMap<>();
     private Denda denda;
 
-    public TransaksiSirkulasi(String idTransaksi, Petugas petugas, Anggota anggota, LocalDate tanggalPinjam, int lamaPinjamHari) {
-        if (anggota == null || !anggota.isAktif()) {
-            throw new IllegalStateException("Transaksi ditolak: Anggota tidak ditemukan atau status tidak aktif.");
+    public TransaksiSirkulasi(String idTransaksi, Petugas petugas, Anggota anggota,
+                              LocalDate tanggalPinjam, int lamaPinjamHari) throws AturanSirkulasiException {
+        if (idTransaksi == null || idTransaksi.isBlank()) {
+            throw new IllegalArgumentException("ID transaksi wajib diisi.");
         }
         if (petugas == null) {
             throw new IllegalArgumentException("Petugas pencatat wajib ada.");
         }
-        this.idTransaksi = idTransaksi;
+        if (tanggalPinjam == null || lamaPinjamHari <= 0) {
+            throw new IllegalArgumentException("Tanggal pinjam dan lama pinjam (> 0) harus valid.");
+        }
+        if (anggota == null || !anggota.isAktif()) {
+            throw new AturanSirkulasiException("Transaksi ditolak: Anggota tidak terdaftar atau status non-aktif.");
+        }
+
+        this.idTransaksi = idTransaksi.trim();
         this.petugas = petugas;
         this.anggota = anggota;
         this.tanggalPinjam = tanggalPinjam;
         this.jatuhTempo = tanggalPinjam.plusDays(lamaPinjamHari);
-        this.status = "DIPINJAM";
+        this.status = StatusTransaksi.DIPINJAM;
     }
 
-    public void tambahItem(Buku buku, int jumlah) {
-        if (!"DIPINJAM".equals(this.status)) {
-            throw new IllegalStateException("Tidak dapat menambah item pada transaksi yang sudah selesai.");
+    public void tambahItem(Buku buku, int jumlah) throws StokTidakCukupException, AturanSirkulasiException {
+        if (this.status != StatusTransaksi.DIPINJAM) {
+            throw new AturanSirkulasiException("Tidak dapat menambah item pada transaksi yang sudah selesai.");
+        }
+        if (buku == null) {
+            throw new IllegalArgumentException("Buku tidak boleh null.");
         }
         buku.kurangiStok(jumlah);
-        this.daftarItem.add(new ItemPeminjaman(buku, jumlah));
+
+        ItemPeminjaman item = daftarItem.get(buku);
+        if (item == null) {
+            daftarItem.put(buku, new ItemPeminjaman(buku, jumlah));
+        } else {
+            item.tambahJumlah(jumlah);
+        }
     }
 
-    public void selesaikanPengembalian(LocalDate tglKembali) {
-        if ("DIKEMBALIKAN".equals(this.status)) {
-            throw new IllegalStateException("Transaksi " + idTransaksi + " sudah dikembalikan sebelumnya.");
+    /**
+     * Mengembalikan seluruh stok buku apabila proses transaksi dibatalkan sebelum disimpan.
+     */
+    public void pulihkanStokItem() {
+        for (ItemPeminjaman item : daftarItem.values()) {
+            item.getBuku().tambahStok(item.getJumlah());
+        }
+        daftarItem.clear();
+    }
+
+    public void selesaikanPengembalian(LocalDate tglKembali) throws AturanSirkulasiException {
+        if (this.status == StatusTransaksi.DIKEMBALIKAN) {
+            throw new AturanSirkulasiException("Transaksi " + idTransaksi + " sudah dikembalikan sebelumnya.");
         }
         if (daftarItem.isEmpty()) {
-            throw new IllegalStateException("Transaksi tidak memiliki item buku.");
+            throw new AturanSirkulasiException("Transaksi tidak memiliki item buku.");
+        }
+        if (tglKembali == null || tglKembali.isBefore(tanggalPinjam)) {
+            throw new IllegalArgumentException("Tanggal kembali tidak boleh sebelum tanggal pinjam.");
         }
 
         this.tanggalKembali = tglKembali;
-        for (ItemPeminjaman item : daftarItem) {
+        for (ItemPeminjaman item : daftarItem.values()) {
             item.getBuku().tambahStok(item.getJumlah());
         }
 
@@ -67,14 +94,14 @@ public class TransaksiSirkulasi {
             this.denda.hitungDenda(jatuhTempo, tglKembali);
         }
 
-        this.status = "DIKEMBALIKAN";
+        this.status = StatusTransaksi.DIKEMBALIKAN;
     }
 
     public String getIdTransaksi() {
         return idTransaksi;
     }
 
-    public String getStatus() {
+    public StatusTransaksi getStatus() {
         return status;
     }
 
@@ -99,7 +126,7 @@ public class TransaksiSirkulasi {
     }
 
     public List<ItemPeminjaman> getDaftarItem() {
-        return Collections.unmodifiableList(daftarItem);
+        return List.copyOf(daftarItem.values());
     }
 
     public Denda getDenda() {

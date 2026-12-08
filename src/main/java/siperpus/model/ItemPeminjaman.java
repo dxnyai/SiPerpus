@@ -1,16 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package siperpus.model;
 
 /**
- *
- * @author Dany
+ * Rincian item buku dalam satu transaksi peminjaman (relasi Komposisi).
  */
 public class ItemPeminjaman {
     private final Buku buku;
-    private final int jumlah;
+    private int jumlah;
 
     ItemPeminjaman(Buku buku, int jumlah) {
         if (buku == null) {
@@ -21,6 +16,13 @@ public class ItemPeminjaman {
         }
         this.buku = buku;
         this.jumlah = jumlah;
+    }
+
+    void tambahJumlah(int tambahan) {
+        if (tambahan <= 0) {
+            throw new IllegalArgumentException("Tambahan jumlah harus > 0.");
+        }
+        this.jumlah += tambahan;
     }
 
     public int getJumlah() {
